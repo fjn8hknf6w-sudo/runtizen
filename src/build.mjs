@@ -59,6 +59,8 @@ function validate(d) {
     const noTime = r.ctl === 'unknown' && r.from == null && r.to == null;
     if (!noTime && (!isTime(r.from) || !isTime(r.to))) bad('"from"/"to"는 HH:MM 형식이어야 합니다 (ctl이 unknown일 때만 둘 다 null 가능).');
     else if (!noTime && r.from >= r.to) bad('통제 시작 시각이 종료 시각보다 늦습니다.');
+    if (r.status != null && !['scheduled', 'canceled'].includes(r.status)) bad('"status"는 scheduled / canceled 중 하나여야 합니다.');
+    if (r.notes != null && !isText(r.notes)) bad('"notes"는 글자 또는 null이어야 합니다.');
     if (r.start_time != null && !isTime(r.start_time)) bad('"start_time"은 HH:MM 형식 또는 null이어야 합니다.');
     if (!Array.isArray(r.events) || !r.events.length) bad('"events"(종목·참가비)가 비어 있습니다.');
     else r.events.forEach((e, j) => {
@@ -130,8 +132,8 @@ function homePage() {
     opts.map(([v, t]) => `<button type="button" class="chip" data-k="${key}" data-v="${v}" aria-pressed="${S.DEFAULT_FILTER[key] === v}">${esc(t)}</button>`).join('');
   const regions = ['전체', ...new Set(races.map(r => r.sido))];
   const rows = S.filterRaces(races, S.DEFAULT_FILTER, today);
-  const lite = races.map(({ id, name, date, sido, city, org, ctl, from, to, events, reg }) =>
-    ({ id, name, date, sido, city, org, ctl, from, to, events: events.map(e => ({ name: e.name })), reg }));
+  const lite = races.map(({ id, name, date, start_time, status, sido, city, org, ctl, from, to, events, reg }) =>
+    ({ id, name, date, start_time, status, sido, city, org, ctl, from, to, events: events.map(e => ({ name: e.name })), reg }));
   const body = `<header class="band">
   <div class="wrap top">
     <div>
@@ -199,6 +201,7 @@ function racePage(r) {
 </header>
 <main class="band">
   <div class="wrap">
+    ${r.status === 'canceled' ? `<p class="notice"><b>이 대회는 취소되었습니다.</b> 주최 측 공지를 기준으로 표시합니다.</p>` : ''}${r.notes ? `<p class="notice">${esc(r.notes)}</p>` : ''}
     <div class="dgrid">
       <section class="mapbox" aria-label="코스">
         ${course}
@@ -244,7 +247,7 @@ ${r.start_time ? `          <dt>출발 시각</dt><dd>${esc(r.start_time)}</dd>
     '@type': 'SportsEvent',
     name: r.name,
     startDate: r.date,
-    eventStatus: 'https://schema.org/EventScheduled',
+    eventStatus: r.status === 'canceled' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     sport: 'Running',
     description: desc,
@@ -259,7 +262,7 @@ ${r.start_time ? `          <dt>출발 시각</dt><dd>${esc(r.start_time)}</dd>
   };
   const head = (imgs.length ? `<meta property="og:image" content="${esc(abs(imgs[0].src))}">\n` : '') +
     '<meta property="og:type" content="article">\n' + jsonScript(ld, 'type="application/ld+json"') + '\n';
-  const bodyAttrs = ` data-date="${r.date}" data-reg-start="${r.reg.start}" data-reg-end="${r.reg.end}"${r.apply_url ? ` data-apply="${esc(r.apply_url)}"` : ''}`;
+  const bodyAttrs = ` data-date="${r.date}"${r.status ? ` data-status="${r.status}"` : ''} data-reg-start="${r.reg.start}" data-reg-end="${r.reg.end}"${r.apply_url ? ` data-apply="${esc(r.apply_url)}"` : ''}`;
   return page({
     title: `${r.name} (${S.full(r.date)}) 접수·교통통제 | ${SITE_NAME}`,
     desc, url, head, body, bodyAttrs,

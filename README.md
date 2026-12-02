@@ -28,14 +28,21 @@
       "sido": "서울", "city": "종로구 외",
       "org": "sport",          // gov(지자체) | sport(체육단체) | private(민간)
       "permit": "육상연맹 공인 · 시·경찰청 협의",  // 허가·관리 주체
-      "ctl": "full",           // full(전면) | partial(일부 차로) | none(통제 없음)
-      "from": "06:30", "to": "14:00",  // 전체 통제(행사) 시간
+      "ctl": "full",           // full(전면) | partial(일부 차로) | none(통제 없음) | unknown(확인 중)
+      "from": "06:30", "to": "14:00",  // 전체 통제(행사) 시간. ctl이 unknown이면 둘 다 null 가능
       "area": "도심 주요 간선도로 구간별 순차 통제",
       "events": [{ "name": "풀", "fee": 70000 }, { "name": "10K", "fee": 45000 }], // fee 모르면 null
       "reg": { "start": "2026-11-01", "end": "2026-12-15" },
       "apply_url": "https://...",   // 참가 신청 페이지 (없으면 null)
       "guide_url": "https://...",   // 대회 요강 원문 (없으면 null)
-      "course_image": "/courses/hanuri-2027.jpg", // public/ 안의 파일 경로 또는 https 주소, 없으면 null
+      "course_images": [       // 종목별 공식 코스 이미지 (없으면 [])
+        { "label": "풀", "src": "https://공식사이트/코스.png", "source_url": "https://공식사이트/코스안내" }
+      ],
+      "start_time": "08:00",   // 출발 시각 (모르면 null)
+      "venue": "광화문광장 (출발)", "organizer": "동아일보사", // 선택
+      "status": "scheduled",   // scheduled(예정) | canceled(취소)
+      "notes": null,           // 출처끼리 정보가 다를 때 등 상세 페이지 상단에 보일 안내 (없으면 null)
+      "lead_url": "https://www.kormarathon.com/ko/races/...", // 이 대회를 처음 찾은 곳 (화면에는 안 보임)
       "source": { "name": "대회 요강", "url": "https://...", "checked": "2026-11-30" }, // 출처·확인일
       "segments": [            // 통제 구간 (없으면 [])
         { "ctl": "full", "label": "도심 간선도로 1구간", "detail": "양방향 전 차로", "time": "06:30–09:30" }
@@ -51,10 +58,17 @@ Vercel은 이전 배포를 그대로 유지합니다. 자동 수집 스크립트
 접수 상태(접수 중·마감 등)와 D-day는 방문하는 순간의 **한국 날짜** 기준으로 브라우저에서 다시 계산하므로,
 데이터를 바꾸지 않아도 매일 맞게 표시됩니다.
 
-## 코스 이미지 추가
+## 코스 이미지
 
-공식 코스도 이미지를 `public/courses/` 폴더에 넣고 `course_image`에 `/courses/파일이름.jpg`로 적습니다.
-(가로 1600px 이하 JPG/WebP 권장. 주최 측 이미지 사용 허락을 받아 두세요.)
+대회 공식 홈페이지의 코스 이미지 주소를 `course_images`에 그대로 적고, 출처 페이지를 `source_url`에 적습니다.
+이미지를 복사해 두지 않고 공식 사이트에서 직접 불러오므로, 주최 측이 이미지를 내리면 함께 사라집니다.
+직접 받은 이미지를 쓰려면 `public/courses/`에 넣고 `/courses/파일이름.jpg`로 적습니다.
+
+## 수집 원칙
+
+- 대회 존재는 kormarathon·마라톤GO에서 단서로만 확인하고, 내용은 공식 홈페이지를 우선합니다.
+- 출처끼리 정보가 다르면 공식 홈페이지를 따르고 `notes`에 차이를 적습니다. 확인할 수 없는 값은 지어내지 않고 "확인 중"으로 둡니다.
+- 자동 접속을 거부하는 사이트는 우회하지 않습니다.
 
 ## 내 컴퓨터에서 미리보기 (선택)
 

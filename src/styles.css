@@ -56,6 +56,8 @@ main.band{padding-top:20px}
 .st.soon{color:var(--blue)}
 .st.closed{color:var(--mut)}
 .st.done{color:var(--mut);border-style:dashed}
+.st.canceled{color:#c92a2a;border-style:dashed}
+.notice{margin:0 0 16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:15px}
 :root[data-theme=dark] .st.soon,:root[data-theme=dark] .st.open{filter:brightness(1.6)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st.soon,:root:not([data-theme=light]) .st.open{filter:brightness(1.6)}}
 .side small{display:block;color:var(--mut);font-size:13px}

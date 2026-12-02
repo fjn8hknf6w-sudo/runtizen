@@ -8,7 +8,7 @@ export const CTL = {
 };
 export const hasTime = r => !!(r.from && r.to);
 export const ORG = { gov: '지자체 주최', sport: '체육단체 주최', private: '민간 주최' };
-export const ST = { soon: '접수 예정', open: '접수 중', closed: '접수 마감', done: '대회 종료' };
+export const ST = { soon: '접수 예정', open: '접수 중', closed: '접수 마감', done: '대회 종료', canceled: '대회 취소' };
 export const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,6 +25,7 @@ export const won = n => (n == null ? '미정' : n.toLocaleString('ko-KR') + '원
 export const courses = r => r.events.map(e => e.name);
 
 export function status(r, today) {
+  if (r.status === 'canceled') return 'canceled';
   if (r.date < today) return 'done';
   if (today < r.reg.start) return 'soon';
   if (today <= r.reg.end) return 'open';
@@ -34,6 +35,7 @@ export function status(r, today) {
 export function applyInfo(r, s) {
   if (s === 'open' && r.apply_url) return { on: true, label: '참가 신청 사이트로 이동 ↗' };
   if (s === 'open') return { on: false, label: '신청 링크 확인 중' };
+  if (s === 'canceled') return { on: false, label: '대회가 취소되었습니다' };
   if (s === 'soon') return { on: false, label: `${md(r.reg.start)} 접수 시작` };
   return { on: false, label: '접수가 끝났습니다' };
 }
@@ -54,7 +56,7 @@ export function filterRaces(races, f, today) {
       if (f.region !== '전체' && r.sido !== f.region) return false;
       if (f.ctl !== 'all' && r.ctl !== f.ctl) return false;
       if (f.org !== 'all' && r.org !== f.org) return false;
-      if (f.st === 'active' && s === 'done') return false;
+      if (f.st === 'active' && (s === 'done' || (s === 'canceled' && r.date < today))) return false;
       if ((f.st === 'open' || f.st === 'soon') && s !== f.st) return false;
       if (q && !(r.name + r.sido + r.city).toLowerCase().includes(q)) return false;
       return true;
@@ -63,7 +65,7 @@ export function filterRaces(races, f, today) {
 }
 
 export function summary(races, today) {
-  const fut = races.filter(r => { const n = ddays(r.date, today); return n >= 0 && n <= 31; });
+  const fut = races.filter(r => { const n = ddays(r.date, today); return r.status !== 'canceled' && n >= 0 && n <= 31; });
   const road = fut.filter(r => r.ctl === 'full' || r.ctl === 'partial').length;
   const open = races.filter(r => status(r, today) === 'open').length;
   return `<div><b>${fut.length}</b><span>한 달 안에 열리는 대회</span></div><div><b>${road}</b><span>그중 차도를 막는 대회</span></div><div><b>${open}</b><span>지금 접수 중</span></div>`;
@@ -75,7 +77,7 @@ export function card(r, today) {
   const dl = n >= 0 ? (n === 0 ? '오늘' : `D-${n}`) : '';
   const href = `/races/${r.id}/`;
   const l = hasTime(r) ? pct(r.from) : 0, w = hasTime(r) ? pct(r.to) - l : 0;
-  return `<article class="race${s === 'done' ? ' done' : ''}" style="--c:${c.c}" data-href="${href}">
+  return `<article class="race${s === 'done' || s === 'canceled' ? ' done' : ''}" style="--c:${c.c}" data-href="${href}">
   <div class="date"><b>${md(r.date)}</b><span>${weekday(r.date)}요일 ${dl}</span></div>
   <div>
     <h2 class="name"><a href="${href}">${esc(r.name)}</a></h2>

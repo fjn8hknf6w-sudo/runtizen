@@ -2,7 +2,7 @@
 import { ST, applyInfo, ddays, status, todayKST } from './shared.js';
 
 const b = document.body.dataset;
-const r = { date: b.date, reg: { start: b.regStart, end: b.regEnd }, apply_url: b.apply || null };
+const r = { date: b.date, status: b.status, reg: { start: b.regStart, end: b.regEnd }, apply_url: b.apply || null };
 const today = todayKST();
 const s = status(r, today);
 
