@@ -17,18 +17,254 @@
       "from": null,
       "to": null,
       "area": "월드컵공원·하늘공원·노을공원·홍제천 일대 (공식 코스 안내 기준)",
-      "events": [{ "name": "5km", "fee": 60000 }, { "name": "10km", "fee": 60000 }, { "name": "하프", "fee": 60000 }],
-      "reg": { "start": "2026-08-15", "end": "2026-12-06" },
+      "events": [
+        {
+          "name": "5km",
+          "fee": 60000
+        },
+        {
+          "name": "10km",
+          "fee": 60000
+        },
+        {
+          "name": "하프",
+          "fee": 60000
+        }
+      ],
+      "reg": {
+        "start": "2026-08-15",
+        "end": "2026-12-06"
+      },
       "apply_url": "https://bamseom.com/join/register.asp",
       "guide_url": "https://bamseom.com/info/",
       "course_images": [
-        { "label": "5km", "src": "https://bamseom.com/pds/board/upload20260807_170610_0194561.png", "source_url": "https://bamseom.com/info/course.asp" },
-        { "label": "10km", "src": "https://bamseom.com/pds/board/upload20260807_170616_0342952.png", "source_url": "https://bamseom.com/info/course.asp" },
-        { "label": "하프", "src": "https://bamseom.com/pds/board/upload20260807_170624_0008724.png", "source_url": "https://bamseom.com/info/course.asp" }
+        {
+          "label": "5km",
+          "src": "https://bamseom.com/pds/board/upload20260807_170610_0194561.png",
+          "source_url": "https://bamseom.com/info/course.asp"
+        },
+        {
+          "label": "10km",
+          "src": "https://bamseom.com/pds/board/upload20260807_170616_0342952.png",
+          "source_url": "https://bamseom.com/info/course.asp"
+        },
+        {
+          "label": "하프",
+          "src": "https://bamseom.com/pds/board/upload20260807_170624_0008724.png",
+          "source_url": "https://bamseom.com/info/course.asp"
+        }
       ],
-      "source": { "name": "대회 공식 홈페이지", "url": "https://bamseom.com/", "checked": "2026-12-02" },
+      "source": {
+        "name": "대회 공식 홈페이지",
+        "url": "https://bamseom.com/",
+        "checked": "2026-12-02"
+      },
       "lead_url": "https://www.kormarathon.com/ko/races/the-5th-bamseom-marathon",
-      "segments": []
+      "segments": [],
+      "status": "scheduled",
+      "notes": null
+    },
+    {
+      "sido": "서울",
+      "org": "private",
+      "permit": "확인 중",
+      "ctl": "unknown",
+      "from": null,
+      "to": null,
+      "status": "scheduled",
+      "notes": "접수 마감일이 출처마다 다릅니다. KorMarathon은 11월 8일 마감으로 안내하지만, 공식 요강에는 11월 23일 이후 신청자 안내가 있고 일정 변경 공지가 올라와 있습니다. 참가비도 공식 홈페이지는 할인가 45,000원(정가 50,000원)입니다. 신청 전 공식 홈페이지에서 확인하세요.",
+      "segments": [],
+      "course_images": [
+        {
+          "label": "10km·5km",
+          "src": "https://www.youthrun.co.kr/uploaddata/course_info_img/course_info_20261111132758_0.jpg",
+          "source_url": "https://www.youthrun.co.kr/sub_course/index.php"
+        }
+      ],
+      "id": "2026-12-06-youth-run",
+      "name": "제6회 2026 청춘런",
+      "date": "2026-12-06",
+      "start_time": "08:00",
+      "city": "마포구",
+      "venue": "상암동 평화의공원 평화광장 (6호선 월드컵경기장역 1번 출구)",
+      "organizer": "RUN&RUN · 초록우산",
+      "area": "월드컵공원 일대 (코스는 공식 코스 이미지 참고)",
+      "events": [
+        {
+          "name": "5km",
+          "fee": 45000
+        },
+        {
+          "name": "10km",
+          "fee": 45000
+        }
+      ],
+      "reg": {
+        "start": "2026-09-01",
+        "end": "2026-11-08"
+      },
+      "apply_url": "https://www.youthrun.co.kr/sub_inquiry/join.php",
+      "guide_url": "https://www.youthrun.co.kr/sub_competition/application.php",
+      "source": {
+        "name": "대회 공식 홈페이지",
+        "url": "https://www.youthrun.co.kr/",
+        "checked": "2026-12-02"
+      },
+      "lead_url": "https://www.kormarathon.com/ko/races/2026-youth-run"
+    },
+    {
+      "sido": "서울",
+      "org": "private",
+      "permit": "확인 중",
+      "ctl": "unknown",
+      "from": null,
+      "to": null,
+      "status": "canceled",
+      "notes": "주최 측은 내부 사정으로 대회 개최를 취소했다고 공지했습니다 (참가비 전액 환불, 환불 신청은 11월 20일까지). 일부 대회 일정 사이트에는 아직 취소가 반영되지 않았습니다.",
+      "segments": [],
+      "course_images": [],
+      "id": "2026-12-12-positive-power-marathon",
+      "name": "제3회 긍정의 힘 마라톤",
+      "date": "2026-12-12",
+      "start_time": "09:00",
+      "city": "구 확인 중",
+      "venue": "신정교 하부 영롱이 억새구장",
+      "organizer": "(사)한국유튜브방송협회",
+      "area": "안양천 신정교 일대 (코스 상세 확인 중)",
+      "events": [
+        {
+          "name": "5km",
+          "fee": 50000
+        },
+        {
+          "name": "10km",
+          "fee": 50000
+        },
+        {
+          "name": "하프",
+          "fee": 50000
+        }
+      ],
+      "reg": {
+        "start": "2026-08-01",
+        "end": "2026-11-04"
+      },
+      "apply_url": null,
+      "guide_url": "https://www.powerrun.kr/info/",
+      "source": {
+        "name": "대회 공식 홈페이지 (취소 공지)",
+        "url": "https://www.powerrun.kr/",
+        "checked": "2026-12-02"
+      },
+      "lead_url": "https://www.kormarathon.com/ko/races/3rd-positive-power-marathon"
+    },
+    {
+      "sido": "서울",
+      "org": "private",
+      "permit": "확인 중",
+      "ctl": "unknown",
+      "from": null,
+      "to": null,
+      "status": "scheduled",
+      "notes": "코스 이미지는 공식 홈페이지 코스 안내에 게시된 것이지만, 다른 사이트의 2025년 이미지를 불러오고 있어 이번 대회 코스와 다를 수 있습니다.",
+      "segments": [],
+      "course_images": [
+        {
+          "label": "5km",
+          "src": "https://aychalf.kr/img/2025/course_5k_01.jpg",
+          "source_url": "https://hope-young.kr/info/course.asp"
+        },
+        {
+          "label": "10km",
+          "src": "https://aychalf.kr/img/2025/course_10k_01.jpg",
+          "source_url": "https://hope-young.kr/info/course.asp"
+        },
+        {
+          "label": "하프",
+          "src": "https://aychalf.kr/img/2025/course_half_01.jpg",
+          "source_url": "https://hope-young.kr/info/course.asp"
+        }
+      ],
+      "id": "2027-02-20-hope-youth-run",
+      "name": "2027 희망 청춘 런",
+      "date": "2027-02-20",
+      "start_time": "09:00",
+      "city": "구 확인 중",
+      "venue": "신정교 하부 영롱이 억새구장",
+      "organizer": "(사)중소자영업총연합회",
+      "area": "안양천 신정교 일대 (코스는 공식 코스 이미지 참고)",
+      "events": [
+        {
+          "name": "5km",
+          "fee": 50000
+        },
+        {
+          "name": "10km",
+          "fee": 50000
+        },
+        {
+          "name": "하프",
+          "fee": 50000
+        }
+      ],
+      "reg": {
+        "start": "2026-11-01",
+        "end": "2027-02-11"
+      },
+      "apply_url": "https://hope-young.kr/join/register.asp",
+      "guide_url": "https://hope-young.kr/info/",
+      "source": {
+        "name": "대회 공식 홈페이지",
+        "url": "https://hope-young.kr/",
+        "checked": "2026-12-02"
+      },
+      "lead_url": "https://www.kormarathon.com/ko/races/2027-hope-youth-run-26a1fdf2407046778f4a85807bf0ffbb"
+    },
+    {
+      "sido": "서울",
+      "org": "private",
+      "permit": "확인 중",
+      "ctl": "unknown",
+      "from": null,
+      "to": null,
+      "status": "scheduled",
+      "notes": "참가비와 접수 기간은 KorMarathon 정리 기준입니다. 공식 요강이 이미지로만 게시되어 있어 대조하지 못했고, 최종 접수 마감일은 확인되지 않았습니다(11월 5일 2차 접수 개시 공지).",
+      "segments": [],
+      "course_images": [],
+      "id": "2027-03-01-mtn-samiljeol-marathon",
+      "name": "2027 머니투데이방송 3·1절 마라톤대회",
+      "date": "2027-03-01",
+      "start_time": "09:00",
+      "city": "광진구",
+      "venue": "뚝섬한강공원 수변무대",
+      "organizer": "(주)머니투데이방송 · 전국마라톤협회",
+      "area": "뚝섬한강공원 일대 (코스 상세 확인 중)",
+      "events": [
+        {
+          "name": "5km",
+          "fee": 35000
+        },
+        {
+          "name": "10km",
+          "fee": 60000
+        },
+        {
+          "name": "하프",
+          "fee": 60000
+        }
+      ],
+      "reg": {
+        "start": "2026-10-01",
+        "end": "2027-01-31"
+      },
+      "apply_url": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9/registration/apply",
+      "guide_url": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9",
+      "source": {
+        "name": "KorMarathon (공식 요강 대조 전)",
+        "url": "https://www.kormarathon.com/ko/races/2027-money-today-broadcasting-independence-movement-day-marathon-c65fea9e2fe54544be61abbabb4c60fd",
+        "checked": "2026-12-02"
+      },
+      "lead_url": "https://www.kormarathon.com/ko/races/2027-money-today-broadcasting-independence-movement-day-marathon-c65fea9e2fe54544be61abbabb4c60fd"
     }
   ]
 }
