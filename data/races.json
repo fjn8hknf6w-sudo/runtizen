@@ -18,7 +18,7 @@
       "reg": { "start": "2026-10-15", "end": "2026-11-25" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "대회 요강", "url": null, "checked": "2026-11-28" },
       "segments": [
         { "ctl": "partial", "label": "출발지 앞 강변 진입로", "detail": "2개 차로 통제, 1개 차로 통행", "time": "07:30–08:40" },
@@ -41,7 +41,7 @@
       "reg": { "start": "2026-10-01", "end": "2026-11-20" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": null,
+      "course_images": [],
       "source": { "name": "대회 요강", "url": null, "checked": "2026-11-21" },
       "segments": []
     },
@@ -61,7 +61,7 @@
       "reg": { "start": "2026-10-01", "end": "2026-12-10" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "주최사 공지", "url": null, "checked": "2026-11-30" },
       "segments": []
     },
@@ -81,7 +81,7 @@
       "reg": { "start": "2026-11-20", "end": "2026-12-20" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "구청 공지", "url": null, "checked": "2026-11-30" },
       "segments": [
         { "ctl": "partial", "label": "해안로 전 구간", "detail": "바다 쪽 편도 1개 차로 통제", "time": "07:00–09:30" }
@@ -103,7 +103,7 @@
       "reg": { "start": "2026-11-25", "end": "2027-01-31" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "시청 공지", "url": null, "checked": "2026-11-29" },
       "segments": [
         { "ctl": "partial", "label": "해안도로 북측 구간", "detail": "편도 1개 차로 통제", "time": "08:00–10:00" },
@@ -126,7 +126,7 @@
       "reg": { "start": "2027-01-05", "end": "2027-02-20" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "대회 요강", "url": null, "checked": "2026-11-27" },
       "segments": [
         { "ctl": "full", "label": "시청 앞 ~ 중앙대로", "detail": "양방향 전 차로 통제, 시내버스 우회", "time": "07:00–11:00" },
@@ -149,7 +149,7 @@
       "reg": { "start": "2026-11-01", "end": "2026-12-15" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "대회 요강", "url": null, "checked": "2026-11-30" },
       "segments": [
         { "ctl": "full", "label": "도심 간선도로 1구간", "detail": "광장 출발, 양방향 전 차로", "time": "06:30–09:30" },
@@ -173,7 +173,7 @@
       "reg": { "start": "2027-01-15", "end": "2027-03-10" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "대회 요강", "url": null, "checked": "2026-11-26" },
       "segments": [
         { "ctl": "partial", "label": "경기장 순환도로", "detail": "바깥쪽 2개 차로 통제", "time": "07:30–11:30" }
@@ -195,7 +195,7 @@
       "reg": { "start": "2026-09-01", "end": "2026-10-31" },
       "apply_url": null,
       "guide_url": null,
-      "course_image": "/courses/sample-course.svg",
+      "course_images": [{ "label": "코스", "src": "/courses/sample-course.svg" }],
       "source": { "name": "시청 공지", "url": null, "checked": "2026-11-23" },
       "segments": [
         { "ctl": "full", "label": "해안 대로 전 구간", "detail": "양방향 전 차로 통제", "time": "08:00–12:00" }

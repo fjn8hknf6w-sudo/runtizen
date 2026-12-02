@@ -99,6 +99,8 @@ footer p{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){.race{transition:none}}
 /* 공식 코스 이미지 */
 .course{margin:0;background:var(--land)}
+.course+.course{border-top:1px solid var(--line)}
+.course figcaption a{color:inherit}
 .course a{display:block}
 .course img{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#fff}
 .course figcaption,.course .ph{padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);background:var(--card)}

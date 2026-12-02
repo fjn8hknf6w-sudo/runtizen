@@ -56,8 +56,10 @@ function validate(d) {
     else if (r.reg.start > r.reg.end) bad('접수 시작일이 마감일보다 늦습니다.');
     if (!(r.org in S.ORG)) bad(`"org"는 ${Object.keys(S.ORG).join(' / ')} 중 하나여야 합니다.`);
     if (!(r.ctl in S.CTL)) bad(`"ctl"은 ${Object.keys(S.CTL).join(' / ')} 중 하나여야 합니다.`);
-    if (!isTime(r.from) || !isTime(r.to)) bad('"from"/"to"는 HH:MM 형식이어야 합니다.');
-    else if (r.from >= r.to) bad('통제 시작 시각이 종료 시각보다 늦습니다.');
+    const noTime = r.ctl === 'unknown' && r.from == null && r.to == null;
+    if (!noTime && (!isTime(r.from) || !isTime(r.to))) bad('"from"/"to"는 HH:MM 형식이어야 합니다 (ctl이 unknown일 때만 둘 다 null 가능).');
+    else if (!noTime && r.from >= r.to) bad('통제 시작 시각이 종료 시각보다 늦습니다.');
+    if (r.start_time != null && !isTime(r.start_time)) bad('"start_time"은 HH:MM 형식 또는 null이어야 합니다.');
     if (!Array.isArray(r.events) || !r.events.length) bad('"events"(종목·참가비)가 비어 있습니다.');
     else r.events.forEach((e, j) => {
       if (!isText(e && e.name)) bad(`events[${j}].name이 비어 있습니다.`);
@@ -70,12 +72,15 @@ function validate(d) {
     });
     if (!isUrl(r.apply_url ?? null)) bad('"apply_url"은 http(s) 주소 또는 null이어야 합니다.');
     if (!isUrl(r.guide_url ?? null)) bad('"guide_url"은 http(s) 주소 또는 null이어야 합니다.');
-    const img = r.course_image ?? null;
-    if (img !== null) {
+    if (!Array.isArray(r.course_images)) bad('"course_images"는 배열이어야 합니다 (없으면 []).');
+    else r.course_images.forEach((c, j) => {
+      const img = c && c.src;
+      if (!isText(c && c.label)) bad(`course_images[${j}].label이 비어 있습니다.`);
       if (typeof img === 'string' && img.startsWith('/')) {
         if (!fs.existsSync(path.join(ROOT, 'public', img))) bad(`코스 이미지 파일 public${img}이 없습니다.`);
-      } else if (!isUrl(img)) bad('"course_image"는 /로 시작하는 경로, http(s) 주소, 또는 null이어야 합니다.');
-    }
+      } else if (!img || !isUrl(img)) bad(`course_images[${j}].src는 /로 시작하는 경로 또는 http(s) 주소여야 합니다.`);
+      if (c && c.source_url != null && !isUrl(c.source_url)) bad(`course_images[${j}].source_url은 http(s) 주소여야 합니다.`);
+    });
     if (!r.source || !isText(r.source.name) || !isDate(r.source.checked) || !isUrl(r.source.url ?? null))
       bad('"source"에 name, checked(YYYY-MM-DD), url(http(s) 또는 null)이 필요합니다.');
   });
@@ -168,10 +173,12 @@ function racePage(r) {
   const s = S.status(r, today), n = S.ddays(r.date, today), ctl = S.CTL[r.ctl], ap = S.applyInfo(r, s);
   const url = `/races/${r.id}/`;
   const ctlWord = r.ctl === 'none' ? '행사' : '통제';
+  const span = S.hasTime(r) ? `${esc(r.from)}–${esc(r.to)}` : '확인 중';
   const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)} ↗</a>`;
 
-  const course = r.course_image
-    ? `<figure class="course"><a href="${esc(r.course_image)}" target="_blank" rel="noopener"><img src="${esc(r.course_image)}" alt="${esc(r.name)} 공식 코스도" decoding="async"></a><figcaption>공식 코스 이미지 · 누르면 원본 크기로 열립니다</figcaption></figure>`
+  const imgs = r.course_images;
+  const course = imgs.length
+    ? imgs.map(c => `<figure class="course"><a href="${esc(c.src)}" target="_blank" rel="noopener"><img src="${esc(c.src)}" alt="${esc(r.name)} ${esc(c.label)} 공식 코스도" decoding="async"></a><figcaption>${esc(c.label)} · 공식 코스 이미지${c.source_url ? ` · 출처 <a href="${esc(c.source_url)}" target="_blank" rel="noopener">대회 홈페이지 ↗</a>` : ''}</figcaption></figure>`).join('')
     : `<div class="course"><p class="ph">공식 코스 이미지가 아직 등록되지 않았습니다.</p></div>`;
   const guide = r.guide_url
     ? `<div class="guide"><span>코스·통제 내용의 원문</span>${link(r.guide_url, '대회 요강 원문 보기')}</div>`
@@ -179,7 +186,7 @@ function racePage(r) {
 
   const segs = r.segments.length
     ? r.segments.map((g, i) => `<li><span class="num" style="background:${g.ctl === 'full' ? 'var(--full)' : 'var(--part)'}">${i + 1}</span><div>${esc(g.label)}<small>${S.CTL[g.ctl].t}${g.detail ? ' · ' + esc(g.detail) : ''}</small></div><span class="t">${esc(g.time)}</span></li>`).join('')
-    : `<li><span class="num" style="background:var(--none)">–</span><div>차도 통제 없음<small>${esc(r.area)}</small></div><span class="t">${esc(r.from)}–${esc(r.to)}</span></li>`;
+    : `<li><span class="num" style="background:var(--none)">–</span><div>${ctl.t}<small>${esc(r.area)}</small></div><span class="t">${span}</span></li>`;
 
   const source = r.source.url ? link(r.source.url, r.source.name) : esc(r.source.name);
 
@@ -218,7 +225,10 @@ function racePage(r) {
           <dt>주최 유형</dt><dd>${S.ORG[r.org]}</dd>
           <dt>허가·관리</dt><dd>${esc(r.permit)}</dd>
           <dt>종목</dt><dd>${esc(S.courses(r).join(', '))}</dd>
-          <dt>전체 ${ctlWord} 시간</dt><dd>${esc(r.from)}–${esc(r.to)}</dd>
+${r.start_time ? `          <dt>출발 시각</dt><dd>${esc(r.start_time)}</dd>
+` : ''}${r.venue ? `          <dt>출발·도착 장소</dt><dd>${esc(r.venue)}</dd>
+` : ''}${r.organizer ? `          <dt>주최</dt><dd>${esc(r.organizer)}</dd>
+` : ''}          <dt>전체 ${ctlWord} 시간</dt><dd>${span}</dd>
           <dt>통제 범위</dt><dd>${esc(r.area)}</dd>
           <dt>출처</dt><dd>${source}</dd>
           <dt>확인일</dt><dd>${S.full(r.source.checked)}</dd>
@@ -228,7 +238,7 @@ function racePage(r) {
   </div>
 </main>`;
 
-  const desc = `${S.full(r.date)}(${S.weekday(r.date)}) ${r.sido} ${r.city}에서 열리는 ${r.name}. 종목 ${S.courses(r).join('·')}, 접수 ${S.md(r.reg.start)}–${S.md(r.reg.end)}. ${ctl.t} ${r.from}–${r.to}.`;
+  const desc = `${S.full(r.date)}(${S.weekday(r.date)}) ${r.sido} ${r.city}에서 열리는 ${r.name}. 종목 ${S.courses(r).join('·')}, 접수 ${S.md(r.reg.start)}–${S.md(r.reg.end)}. ${ctl.t}${S.hasTime(r) ? ` ${r.from}–${r.to}` : ''}.`;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'SportsEvent',
@@ -240,13 +250,14 @@ function racePage(r) {
     description: desc,
     url: abs(url),
     location: { '@type': 'Place', name: `${r.sido} ${r.city}`, address: { '@type': 'PostalAddress', addressRegion: r.sido, addressLocality: r.city, addressCountry: 'KR' } },
-    ...(r.course_image ? { image: abs(r.course_image) } : {}),
+    ...(imgs.length ? { image: imgs.map(c => abs(c.src)) } : {}),
+    ...(r.start_time ? { startDate: `${r.date}T${r.start_time}:00+09:00` } : {}),
     offers: r.events.filter(e => e.fee != null).map(e => ({
       '@type': 'Offer', name: e.name, price: e.fee, priceCurrency: 'KRW', validFrom: r.reg.start,
       ...(r.apply_url ? { url: r.apply_url } : {}),
     })),
   };
-  const head = (r.course_image ? `<meta property="og:image" content="${esc(abs(r.course_image))}">\n` : '') +
+  const head = (imgs.length ? `<meta property="og:image" content="${esc(abs(imgs[0].src))}">\n` : '') +
     '<meta property="og:type" content="article">\n' + jsonScript(ld, 'type="application/ld+json"') + '\n';
   const bodyAttrs = ` data-date="${r.date}" data-reg-start="${r.reg.start}" data-reg-end="${r.reg.end}"${r.apply_url ? ` data-apply="${esc(r.apply_url)}"` : ''}`;
   return page({
