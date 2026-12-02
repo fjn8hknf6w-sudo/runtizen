@@ -112,7 +112,7 @@ ${data.sample ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canon
 <link rel="stylesheet" href="/assets/styles.css">
 ${head}</head>
 <body${bodyAttrs}>
-${data.sample ? '<p class="sample-note">시안 단계라 이 사이트의 대회는 모두 가상 예시 데이터입니다.</p>\n' : ''}${body}
+${data.sample ? '<p class="sample-note">시범 운영 중입니다. 일부 대회는 예시 데이터이며, 참가 전 반드시 공식 홈페이지에서 다시 확인하세요.</p>\n' : ''}${body}
 <footer class="band">
   <div class="wrap">
     <p>통제 정보는 각 대회 요강, 지자체 공지, 경찰 교통통제 안내를 기준으로 하며 대회마다 확인일을 표시합니다.</p>
